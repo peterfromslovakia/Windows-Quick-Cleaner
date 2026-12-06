@@ -62,7 +62,7 @@ The app requests administrator rights on launch, which is required to delete fil
 
 ## Building from source
 
-Requirements: .NET 8 SDK, Visual Studio 2022 or later.
+Requirements: .NET 10 SDK, Visual Studio 2022 or later.
 
 ```
 git clone https://github.com/peterfromslovakia/Windows-Quick-Cleaner.git

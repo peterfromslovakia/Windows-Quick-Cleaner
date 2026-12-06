@@ -1,4 +1,5 @@
 @echo off
+setlocal enabledelayedexpansion
 :: Safe Cleaner by Peter Obala
 :: Version 1.1 - 2026
 :: Author: Peter Obala

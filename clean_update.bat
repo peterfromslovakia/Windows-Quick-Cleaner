@@ -1,6 +1,6 @@
 @echo off
 :: Safe Cleaner by Peter Obala
-:: Version 1.0 - 2025
+:: Version 1.1 - 2026
 :: Author: Peter Obala
 
 :: Check if the script is running as administrator
@@ -14,87 +14,81 @@ if %errorlevel% neq 0 (
 :: Display header
 echo =====================================================
 echo Safe Cleaner - Developed by Peter Obala
-echo Version 1.0 - 2025
+echo Version 1.1 - 2026
 echo =====================================================
 
 :: Cleaning menu
 echo Select folders to clean:
-echo [1] Only SoftwareDistribution\Download
+echo [1] Only SoftwareDistribution (Windows Update Cache)
 echo [2] Only Windows\Temp
 echo [3] Only AppData Local Temp
 echo [4] All three (default)
 echo =====================================================
-set /p choice=Enter your choice (1-4): 
+set /p choice=Enter your choice (1-4):
 
 :: Folder selection
 set "dirpath1="
 set "dirpath2="
 set "dirpath3="
 
-if "%choice%"=="1" set "dirpath1=C:\Windows\SoftwareDistribution\Download"
+if "%choice%"=="1" set "dirpath1=C:\Windows\SoftwareDistribution"
 if "%choice%"=="2" set "dirpath2=C:\Windows\Temp"
 if "%choice%"=="3" set "dirpath3=%LOCALAPPDATA%\Temp"
 if "%choice%"=="4" (
-    set "dirpath1=C:\Windows\SoftwareDistribution\Download"
+    set "dirpath1=C:\Windows\SoftwareDistribution"
     set "dirpath2=C:\Windows\Temp"
     set "dirpath3=%LOCALAPPDATA%\Temp"
 )
 
-:: Debug output
-echo =====================================================
-echo DEBUG: Selected folders:
-echo SoftwareDistribution: %dirpath1%
-echo Windows Temp: %dirpath2%
-echo AppData Temp: %dirpath3%
-echo =====================================================
-
 :: Initialization of counters
-set "total_files=0"
 set "deleted_files=0"
 set "failed_files=0"
-set "failed_list="
 
-:: Function to clean files with control
-:delete_files
+:: Cleaning
 echo =====================================================
-echo Cleaning folders using PowerShell...
+echo Cleaning folders...
 echo =====================================================
 
 if defined dirpath1 (
     echo Cleaning folder: %dirpath1%
     for /r "%dirpath1%" %%f in (*) do (
-        set /a total_files+=1
-        powershell -command "Remove-Item -Path '%%f' -Force -ErrorAction SilentlyContinue" || (
+        powershell -command "Remove-Item -Path '%%f' -Force -ErrorAction SilentlyContinue"
+        if !errorlevel! equ 0 (
+            set /a deleted_files+=1
+        ) else (
             set /a failed_files+=1
             echo %%f >> failed_files.txt
-        ) && set /a deleted_files+=1
+        )
     )
 )
 if defined dirpath2 (
     echo Cleaning folder: %dirpath2%
     for /r "%dirpath2%" %%f in (*) do (
-        set /a total_files+=1
-        powershell -command "Remove-Item -Path '%%f' -Force -ErrorAction SilentlyContinue" || (
+        powershell -command "Remove-Item -Path '%%f' -Force -ErrorAction SilentlyContinue"
+        if !errorlevel! equ 0 (
+            set /a deleted_files+=1
+        ) else (
             set /a failed_files+=1
             echo %%f >> failed_files.txt
-        ) && set /a deleted_files+=1
+        )
     )
 )
 if defined dirpath3 (
     echo Cleaning folder: %dirpath3%
     for /r "%dirpath3%" %%f in (*) do (
-        set /a total_files+=1
-        powershell -command "Remove-Item -Path '%%f' -Force -ErrorAction SilentlyContinue" || (
+        powershell -command "Remove-Item -Path '%%f' -Force -ErrorAction SilentlyContinue"
+        if !errorlevel! equ 0 (
+            set /a deleted_files+=1
+        ) else (
             set /a failed_files+=1
             echo %%f >> failed_files.txt
-        ) && set /a deleted_files+=1
+        )
     )
 )
 
 :: Displaying results
 echo =====================================================
 echo  Safe Cleaner by Peter Obala - Results:
-echo  Total files: %total_files%
 echo  Successfully deleted: %deleted_files%
 echo  Failed to delete: %failed_files%
 if exist failed_files.txt (

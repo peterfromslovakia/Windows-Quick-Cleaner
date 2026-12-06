@@ -33,7 +33,7 @@ namespace SafeCleaner
             {
                 var processInfo = new ProcessStartInfo
                 {
-                    FileName = System.Reflection.Assembly.GetExecutingAssembly().Location,
+                    FileName = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName ?? "",
                     UseShellExecute = true,
                     Verb = "runas"
                 };
@@ -94,27 +94,8 @@ namespace SafeCleaner
             {
                 if (Directory.Exists(directoryPath))
                 {
-                    var files = Directory.GetFiles(directoryPath, "*.*", SearchOption.AllDirectories);
+                    var files = Directory.GetFiles(directoryPath);
                     var directories = Directory.GetDirectories(directoryPath);
-
-                    int totalItems = files.Length + directories.Length;
-                    int processedItems = 0;
-
-                    foreach (var dir in directories)
-                    {
-                        try
-                        {
-                            Directory.Delete(dir, true);
-                            AppendToLog($"✅ Deleted: {dir}\n");
-                            totalDeleted++;
-                        }
-                        catch
-                        {
-                            AppendToLog($"❌ Ignored (Locked): {dir}\n");
-                            totalSkipped++;
-                        }
-                        processedItems++;
-                    }
 
                     foreach (var file in files)
                     {
@@ -129,7 +110,21 @@ namespace SafeCleaner
                             AppendToLog($"❌ Ignored (Locked): {file}\n");
                             totalSkipped++;
                         }
-                        processedItems++;
+                    }
+
+                    foreach (var dir in directories)
+                    {
+                        try
+                        {
+                            Directory.Delete(dir, true);
+                            AppendToLog($"✅ Deleted: {dir}\n");
+                            totalDeleted++;
+                        }
+                        catch
+                        {
+                            AppendToLog($"❌ Ignored (Locked): {dir}\n");
+                            totalSkipped++;
+                        }
                     }
                 }
                 else

@@ -1,7 +1,7 @@
 ![Build](https://github.com/peterfromslovakia/Windows-Quick-Cleaner/actions/workflows/release.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey)
-![.NET](https://img.shields.io/badge/.NET-8.0-purple)
+![.NET](https://img.shields.io/badge/.NET-10.0-purple)
 ![Last commit](https://img.shields.io/github/last-commit/peterfromslovakia/Windows-Quick-Cleaner)
 [![Release](https://img.shields.io/github/v/release/peterfromslovakia/Windows-Quick-Cleaner)](https://github.com/peterfromslovakia/Windows-Quick-Cleaner/releases)
 [![Downloads](https://img.shields.io/github/downloads/peterfromslovakia/Windows-Quick-Cleaner/total)](https://github.com/peterfromslovakia/Windows-Quick-Cleaner/releases)
@@ -25,7 +25,7 @@ No installation required — download, run as administrator, done.
 
 Go to [Releases](https://github.com/peterfromslovakia/Windows-Quick-Cleaner/releases) and download `SafeCleaner.exe`.
 
-**Requirement:** [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0/runtime?cid=getdotnetcore) must be installed. If you don't have it, Windows will prompt you automatically on first run.
+**Requirement:** [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0/runtime) must be installed. If you don't have it, Windows will prompt you automatically on first run.
 
 ---
 
@@ -95,7 +95,7 @@ Bez instalácie — stiahni, spusti ako spravca, hotovo.
 
 Prejdi na [Releases](https://github.com/peterfromslovakia/Windows-Quick-Cleaner/releases) a stiahni `SafeCleaner.exe`.
 
-**Poziadavka:** Musi byt nainstalovany [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0/runtime?cid=getdotnetcore). Ak ho nemas, Windows ta pri prvom spusteni automaticky vyzve na instaláciu.
+**Poziadavka:** Musi byt nainstalovany [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0/runtime). Ak ho nemas, Windows ta pri prvom spusteni automaticky vyzve na instaláciu.
 
 ---
 

@@ -1,4 +1,4 @@
-# Build folders
+# Build output
 bin/
 obj/
 publish/
@@ -14,7 +14,7 @@ publish/
 *.suo
 .vs/
 
-# Output
+# Output archives
 *.zip
 *.msi
 
@@ -22,3 +22,11 @@ publish/
 *.nupkg
 *.snupkg
 .nuget/
+packages/
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
+*.cache
+*.orig

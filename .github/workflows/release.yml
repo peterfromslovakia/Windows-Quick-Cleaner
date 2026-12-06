@@ -1,0 +1,53 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore SafeCleaner.csproj
+
+      - name: Publish
+        run: >
+          dotnet publish SafeCleaner.csproj
+          -c Release
+          -r win-x64
+          --self-contained false
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish/
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Windows Quick Cleaner ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          files: publish/SafeCleaner.exe
+          body: |
+            ## Windows Quick Cleaner ${{ github.ref_name }}
+
+            **Requirements:** .NET 8 Desktop Runtime (x64) — [Download from Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/8.0/runtime?cid=getdotnetcore)
+
+            Run as Administrator (right-click → Run as admin).
+
+            ### Included
+            - `SafeCleaner.exe` — GUI version (WPF)
+            - `clean_update.bat` — lightweight CMD script (in source code)
